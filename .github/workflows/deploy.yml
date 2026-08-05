@@ -1,5 +1,12 @@
 name: Deploy to GitHub Pages
 
+# 사이트는 공사중이다. Astro 빌드를 돌리지 않고 maintenance/ 정적 페이지만 배포한다.
+#
+# Astro 포트폴리오를 되살리려면:
+#   1. archive/astro-portfolio 브랜치에 마지막 배포 상태가 보존되어 있다
+#   2. 이 파일을 그 브랜치의 버전으로 되돌린다 (.mdx 검사 스텝 + withastro/action@v3)
+#   3. src/ · astro.config.mjs · package.json 은 main 에 그대로 남아 있으므로 삭제하지 말 것
+
 on:
   push:
     branches: [main]
@@ -15,33 +22,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
-    name: Build
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Check no .mdx files in blog
-        run: |
-          if find src/content/blog -name "*.mdx" | grep -q .; then
-            echo "::error::blog/ 에 .mdx 파일이 존재합니다. .md 로 변경 후 push 하세요."
-            find src/content/blog -name "*.mdx"
-            exit 1
-          fi
-
-      - uses: withastro/action@v3
-        with:
-          path: .
-          node-version: 20
-
   deploy:
-    name: Deploy
-    needs: build
+    name: Deploy maintenance page
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble artifact
+        run: |
+          mkdir -p _site
+          cp maintenance/index.html _site/index.html
+          cp maintenance/index.html _site/404.html
+          cp -r public/. _site/ 2>/dev/null || true
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

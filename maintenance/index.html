@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공사중 — Jay Kim</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="개편 중입니다.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --ink: #1a1a1a;
+    --muted: #6b6660;
+    --rule: #ddd8cf;
+    --accent: #0f5c4a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171a;
+      --ink: #e8e6e1;
+      --muted: #8f8a83;
+      --rule: #2a2e33;
+      --accent: #6cc0a5;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    display: grid;
+    place-items: center;
+    padding: 6vmin 5vmin;
+    line-height: 1.7;
+    /* 옅은 격자 — 공사중이라는 상태를 배경으로만 암시한다 */
+    background-image:
+      linear-gradient(var(--rule) 1px, transparent 1px),
+      linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-position: -1px -1px;
+  }
+  main {
+    max-width: 34rem;
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    padding: clamp(1.6rem, 5vw, 2.8rem);
+  }
+  .tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 0.25rem 0.6rem;
+    margin-bottom: 1.4rem;
+  }
+  h1 {
+    font-size: clamp(1.5rem, 5vw, 2.1rem);
+    margin: 0 0 0.8rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  p { margin: 0 0 1rem; color: var(--muted); font-size: 0.92rem; }
+  p.lead { color: var(--ink); }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 1.6rem 0 1.2rem; }
+  .who { font-size: 0.82rem; color: var(--muted); }
+  .who strong { color: var(--ink); font-weight: 600; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+  <main>
+    <span class="tag">공사중</span>
+    <h1>이 사이트는 개편 중입니다.</h1>
+    <p class="lead">기존 포트폴리오 페이지는 내려두었습니다. 이력서와 포트폴리오는 문서 형태로 관리하는 방식으로 옮기는 중입니다.</p>
+    <p>연락이 필요하시면 아래로 부탁드립니다.</p>
+    <hr>
+    <p class="who">
+      <strong>김재훈 · Jay Kim</strong><br>
+      DevOps / SRE Engineer<br>
+      <a href="mailto:jkim94937@gmail.com">jkim94937@gmail.com</a> ·
+      <a href="https://www.linkedin.com/in/jaehun-kim-652696127/">LinkedIn</a>
+    </p>
+  </main>
+</body>
+</html>
